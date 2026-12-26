@@ -9,6 +9,14 @@ Everything in `site/` is published as it is.
 
 Then open http://localhost:8000. Opening the HTML files directly shows the pages, but the game won't load.
 
+## Publish
+
+Push to `master`. GitHub Actions publishes `site/` to GitHub Pages, usually within a minute or two.
+
+The domain's DNS is on Cloudflare: four A records for GitHub Pages and a `www` CNAME. Keep them set to "DNS only", or
+GitHub may fail to renew the HTTPS certificate. The site can't move to Cloudflare Pages or Workers as it is, because
+the game's `index.wasm` is over their 25 MiB limit for one file.
+
 ## Update Wee Knight
 
 1. Export the game with its Web preset (see `docs/web.md` in the game's project).
