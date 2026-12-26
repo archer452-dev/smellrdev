@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wee Knight | Smellr Dev</title>
+<meta name="description" content="Play Wee Knight in your browser: a 2D roguelite about a knight, a full bladder and a dragon that needs putting out.">
+<meta name="theme-color" content="#01121b">
+<link rel="canonical" href="https://smellrdev.com/wee-knight/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smellrdev.com/wee-knight/">
+<meta property="og:title" content="Wee Knight">
+<meta property="og:description" content="A 2D roguelite about a knight, a full bladder and a dragon that needs putting out. Play it in your browser.">
+<meta property="og:image" content="https://smellrdev.com/wee-knight/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="game-page">
+
+<header class="bar">
+  <a href="../"><img src="../assets/wordmark-small.png" width="158" height="21" alt="Smellr Dev, all games"></a>
+</header>
+
+<main>
+  <!-- site.js puts the game in here when Play is pressed, so nobody downloads it by just visiting. -->
+  <section class="player sandframe" data-game="play/index.html" data-title="Wee Knight" aria-label="Wee Knight">
+    <img src="cover.webp" width="1600" height="900" alt="The knight stands on a clifftop, relieving himself onto a sleeping dragon.">
+    <div class="start">
+      <button class="button" type="button" data-play>Play</button>
+      <p class="needs">Up to 36 MB to load the first time.</p>
+    </div>
+    <div class="start-touch">
+      <p>Wee Knight needs a keyboard and mouse, or a gamepad. Open this page on a computer to play.</p>
+      <button class="text-button" type="button" data-play>Load it anyway</button>
+    </div>
+    <noscript><p class="no-script">Turn on JavaScript to play.</p></noscript>
+  </section>
+
+  <div class="under">
+    <h1 class="pixel-type">Wee Knight</h1>
+    <button class="text-button" type="button" data-fullscreen hidden>Fullscreen</button>
+  </div>
+
+  <div class="about">
+    <section>
+      <p class="pitch">A 2D roguelite about a knight, a full bladder and a dragon that needs putting out.</p>
+      <p>A fuller bladder hits harder and reaches further, so every fight comes down to going now or holding it. Pick a door after each room, spend your coins at the pub, then face the dragon.</p>
+      <p>Your progress is saved in this browser. Private windows forget it.</p>
+    </section>
+    <section>
+      <h2>Controls</h2>
+      <table>
+        <thead><tr><td></td><th scope="col">Keyboard and mouse</th><th scope="col">Gamepad</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Move</th><td>WASD or arrows</td><td>Left stick</td></tr>
+          <tr><th scope="row">Aim</th><td>Mouse</td><td>Right stick</td></tr>
+          <tr><th scope="row">Pee</th><td>Hold left click</td><td>Right trigger or RB</td></tr>
+          <tr><th scope="row">Roll</th><td>Space, Shift or right click</td><td>A or left trigger</td></tr>
+          <tr><th scope="row">Interact</th><td>E or F</td><td>X</td></tr>
+          <tr><th scope="row">Pause</th><td>P or Esc</td><td>Start</td></tr>
+        </tbody>
+      </table>
+      <p class="needs">In fullscreen, pause with P. Esc leaves fullscreen.</p>
+    </section>
+  </div>
+
+  <div class="shots">
+    <img src="elites.webp" width="1280" height="720" loading="lazy" alt="The knight surrounded by crowned enemies and burning floor.">
+    <img src="dragon.webp" width="1280" height="720" loading="lazy" alt="The dragon breathes in while the knight tries to fill its mouth.">
+    <img src="drinks.webp" width="1280" height="720" loading="lazy" alt="Choosing one of three drinks: Splash Zone, Diuretic Tea or Pelvic Floor Manual.">
+  </div>
+</main>
+
+<footer class="seabed">
+  <p><a href="../">Smellr Dev. Co.</a></p>
+  <p>Made with Godot. Licenses:
+    <a href="play/licenses/Godot-LICENSE.txt">Godot</a>,
+    <a href="play/licenses/Godot-COPYRIGHT.txt">third-party code</a>,
+    <a href="play/licenses/LilitaOne-OFL.txt">Lilita One</a>,
+    <a href="play/licenses/Nunito-OFL.txt">Nunito</a>.</p>
+</footer>
+
+</body>
+</html>
