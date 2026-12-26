@@ -1,2 +1,3 @@
 # Keep the game export byte for byte as Godot wrote it.
 site/wee-knight/play/** -text
+site/wee-knight-cinematic/play/** -text

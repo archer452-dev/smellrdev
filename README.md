@@ -17,10 +17,14 @@ The domain's DNS is on Cloudflare: four A records for GitHub Pages and a `www` C
 GitHub may fail to renew the HTTPS certificate. The site can't move to Cloudflare Pages or Workers as it is, because
 the game's `index.wasm` is over their 25 MiB limit for one file.
 
-## Update Wee Knight
+## Update a game
 
-1. Export the game with its Web preset (see `docs/web.md` in the game's project).
-2. Copy everything from its `export/web/` into `site/wee-knight/play/`, replacing what's there. Keep `licenses/`.
+`site/wee-knight/` is the main game, from the project `game1`. `site/wee-knight-cinematic/` is the version with film-style
+lighting, from its own project, `game1-cinematic`. They're updated separately.
+
+1. Export the game with its Web preset (see `docs/web.md` in that game's project).
+2. Copy everything from its `export/web/` except `*.import` into the game's `play/` folder, replacing what's there. Keep
+   `licenses/`.
 3. Play it on this computer before publishing.
 
 Keep the preset's threads off. GitHub Pages can't send the headers that a threaded build needs.
@@ -29,7 +33,12 @@ Keep the preset's threads off. GitHub Pages can't send the headers that a thread
 
 1. Copy `site/wee-knight/` to a new folder, put the game's web build in its `play/` folder, and change the words and
    pictures in its `index.html`. The cover is 1600 × 900 and `share.jpg` is 1200 × 630.
-2. In `site/index.html`, copy the `<article class="game">` block and point it at the new folder.
+2. Add its `play/` folder to `.gitattributes`.
+3. In `site/index.html`, copy the `<article class="game">` block and point it at the new folder.
+
+Godot games on one site keep their saves in one browser database, and a tab that saves deletes any file it didn't know
+about. Playing two games at once can therefore wipe a save, so each new game should use a database of its own. The
+`html/head_include` in Wee Knight Cinematic's Web preset shows how.
 
 ## The look
 
