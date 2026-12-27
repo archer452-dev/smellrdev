@@ -92,7 +92,71 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<script>
+// See docs/web.md. No double quotes in here, or Godot can't read the preset back.
+(() => {
+	// The engine asks whether clipping is on once a frame, and the browser answers by waiting for the graphics chip to
+	// finish everything it was given. Remembering the answer nearly halves the time a frame takes.
+	const P = WebGL2RenderingContext.prototype, on = P.enable, off = P.disable, ask = P.getParameter, CLIP = 0x0C11;
+	const clip = new WeakMap();
+	P.enable = function (c) { if (c === CLIP) clip.set(this, true); on.call(this, c); };
+	P.disable = function (c) { if (c === CLIP) clip.set(this, false); off.call(this, c); };
+	P.getParameter = function (p) { return p === CLIP ? clip.get(this) === true : ask.call(this, p); };
 
+	// Wee Knight Cinematic was a game of its own until patch 1.3, with its save in a database of its own. This finds that
+	// save for Game._fetch_cinematic(), which adds it to this one. Empty means there isn't one.
+	const found = (text) => { window.weeKnightCinematic = text; };
+	try {
+		const look = indexedDB.open('wee-knight-cinematic/userfs');
+		look.onupgradeneeded = () => look.transaction.abort();
+		look.onerror = (e) => { e.preventDefault(); found(''); };
+		look.onblocked = () => found('');
+		look.onsuccess = () => {
+			const db = look.result;
+			const done = (text) => { db.close(); found(text); };
+			if (!db.objectStoreNames.contains('FILE_DATA')) return done('');
+			const files = db.transaction('FILE_DATA').objectStore('FILE_DATA');
+			const names = files.getAllKeys();
+			names.onerror = () => done('');
+			names.onsuccess = () => {
+				const name = names.result.find((n) => n.endsWith('/wee_knight.cfg'));
+				if (!name) return done('');
+				const get = files.get(name);
+				get.onerror = () => done('');
+				get.onsuccess = () => done(new TextDecoder().decode(get.result.contents));
+			};
+		};
+	} catch { found(''); }
+
+	// Never draw more pixels than about 2560 x 1440, and fewer if the game can't keep up. The browser scales it back up.
+	const own = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+	if (!own || !own.get || !own.configurable) return;
+	let most = 3.7e6, was = 0, before = 0, wait = 2, tries = 0, last = 0, from = 0, gaps = [];
+	const area = () => Math.max(innerWidth * innerHeight, 1);
+	Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => Math.min(own.get.call(window), Math.sqrt(most / area())) });
+	const watch = (now) => {
+		requestAnimationFrame(watch);
+		const gap = now - last;
+		last = now;
+		if (gap > 1000) { gaps = []; return; }
+		if (!gaps.length) from = now;
+		gaps.push(gap);
+		if (gaps.length < 10 || (gaps.length < 75 && now - from < 2500)) return;
+		const usual = gaps.sort((a, b) => a - b)[gaps.length >> 1];
+		gaps = [];
+		if (wait > 0) { wait--; return; }
+		if (before && usual > before * 0.9) {
+			// Fewer pixels didn't help, so something else is slow.
+			most = was; before = 0; wait = 40; tries++;
+			return;
+		}
+		before = 0;
+		const pixels = area() * window.devicePixelRatio ** 2;
+		if (usual > 20.5 && pixels > 4e5 && tries < 2) { was = most; most = pixels * 0.65; before = usual; wait = 1; }
+	};
+	requestAnimationFrame(watch);
+})();
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +175,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3453972,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3872336,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

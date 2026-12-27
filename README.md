@@ -19,8 +19,8 @@ the game's `index.wasm` is over their 25 MiB limit for one file.
 
 ## Update a game
 
-`site/wee-knight/` is the main game, from the project `game1`. `site/wee-knight-cinematic/` is the version with film-style
-lighting, from its own project, `game1-cinematic`. They're updated separately.
+`site/wee-knight/` is Wee Knight, from the project `game1`. `site/wee-knight-cinematic/` was a second version of it until
+patch 1.3, and only sends old links on to the game now.
 
 1. Export the game with its Web preset (see `docs/web.md` in that game's project).
 2. Copy everything from its `export/web/` except `*.import` into the game's `play/` folder, replacing what's there. Keep
@@ -37,8 +37,8 @@ Keep the preset's threads off. GitHub Pages can't send the headers that a thread
 3. In `site/index.html`, copy the `<article class="game">` block and point it at the new folder.
 
 Godot games on one site keep their saves in one browser database, and a tab that saves deletes any file it didn't know
-about. Playing two games at once can therefore wipe a save, so each new game should use a database of its own. The
-`html/head_include` in Wee Knight Cinematic's Web preset shows how.
+about. Playing two games at once can therefore wipe a save, so each new game should use a database of its own. `docs/web.md`
+in `game1` says how.
 
 ## The look
 
