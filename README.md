@@ -29,6 +29,21 @@ patch 1.3, and only sends old links on to the game now.
 
 Keep the preset's threads off. GitHub Pages can't send the headers that a threaded build needs.
 
+### Paper Eagle
+
+`site/paper-eagle/` is a Unity game, so it's updated another way. In that game's project:
+
+1. Build it for the web and pack it with `tools/web.mjs`, which makes one HTML file.
+2. Run `node tools/site.mjs <that file> <this project>/site/paper-eagle`. It rewrites `play/` and `sw.js`, and leaves the
+   page's words and pictures alone.
+3. If the size it prints has changed, correct it in `site/paper-eagle/index.html` and `site/index.html`.
+
+The build is gzipped and cut into 8 MB parts, because GitHub takes no file over 100 MB. Browsers keep the parts, and
+`sw.js` lets the page open without internet after the first load. It only covers `/paper-eagle/`. Saves are in
+`localStorage`, under names that start with `papereagle.`.
+
+GitHub Pages allows about 100 GB of downloads a month, which is roughly 1,000 first-time players of this game.
+
 ## Add a game
 
 1. Copy `site/wee-knight/` to a new folder, put the game's web build in its `play/` folder, and change the words and

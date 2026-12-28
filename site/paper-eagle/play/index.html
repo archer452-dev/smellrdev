@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Eagle</title>
+<meta name="robots" content="noindex">
+<!-- Unity reports to its own servers from every web game. This only lets the game talk to this site. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+<link rel="icon" href="../../favicon.png">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0612; color: #efe4cc; font: 16px/1.5 Georgia, serif; user-select: none; -webkit-user-select: none; }
+#c { position: fixed; inset: 0; margin: auto; display: block; outline: none; background: #0b0612; }
+#boot { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(circle at 50% 38%, #3a1466, #0b0612 70%); transition: opacity .5s; }
+#boot img { width: min(62vw, 820px); }
+#bar { width: min(46vw, 520px); height: 10px; padding: 2px; border: 1px solid #d9a441; transform: skewX(-20deg); }
+#fill { width: 0; height: 100%; background: linear-gradient(90deg, #8a1026, #d9a441); }
+#msg { max-width: 640px; padding: 0 20px; font-size: 15px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720" tabindex="-1"></canvas>
+<div id="boot"><img src="logo.webp" alt="Paper Eagle"><div id="bar"><div id="fill"></div></div><div id="msg" role="status">Loading</div></div>
+<noscript>Turn on JavaScript to play.</noscript>
+<script src="loader.js"></script>
+<script>
+"use strict";
+// Made by tools/site.mjs in the game's project. The build is gzipped and cut into parts: GitHub Pages takes no file over 100 MB and can't send compression headers for these.
+const VERSION = "96ea909e97", TOTAL = 98266874, FILES = {"data":[["96ea909e97.data0.bin",8388608],["96ea909e97.data1.bin",8388608],["96ea909e97.data2.bin",8388608],["96ea909e97.data3.bin",8388608],["96ea909e97.data4.bin",8388608],["96ea909e97.data5.bin",8388608],["96ea909e97.data6.bin",8388608],["96ea909e97.data7.bin",8388608],["96ea909e97.data8.bin",8388608],["96ea909e97.data9.bin",7951467]],"code":[["96ea909e97.code0.bin",8388608],["96ea909e97.code1.bin",6344973]],"framework":[["96ea909e97.framework0.bin",84354]]};
+const $ = id => document.getElementById(id), canvas = $("c");
+const say = text => { $("msg").textContent = text; }, progress = k => { $("fill").style.width = Math.round(k * 100) + "%"; };
+
+function fit() {
+  const W = innerWidth, H = innerHeight, a = W / H, lo = 16 / 10.5, hi = 21 / 9;
+  canvas.style.width = Math.floor(a > hi ? H * hi : W) + "px";
+  canvas.style.height = Math.floor(a < lo ? W / lo : H) + "px";
+}
+addEventListener("resize", fit);
+fit();
+
+// Every part is kept in this browser, so the next visit doesn't download it again and works without internet.
+let got = 0;
+async function part([name, size], store) {
+  const url = new URL("build/" + name, location.href).href;
+  const kept = await store?.match(url).catch(() => null);
+  if (kept) {
+    const blob = await kept.blob();
+    if (blob.size === size) { got += size; progress(got / TOTAL * .7); return blob; }
+  }
+  for (let tries = 1; ; tries++) {
+    let here = 0;
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error("the server answered " + r.status);
+      const bits = [], reader = r.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        bits.push(value); here += value.length; got += value.length;
+        progress(got / TOTAL * .7);
+        say("Loading, " + Math.round(got / 1e6) + " of " + Math.round(TOTAL / 1e6) + " MB");
+      }
+      if (here !== size) throw new Error("a part arrived incomplete");
+      const blob = new Blob(bits);
+      await store?.put(url, new Response(blob)).catch(() => {}); // no room or a private window: it still plays
+      return blob;
+    } catch (e) {
+      got -= here;
+      if (tries === 4) throw new Error("The download stopped (" + e.message + "). Check the internet connection and reload the page.");
+      await new Promise(r => setTimeout(r, 1000 * tries));
+    }
+  }
+}
+
+async function start() {
+  if (typeof DecompressionStream === "undefined") return say("This browser is too old for Paper Eagle. Use a current version of Chrome, Edge, Firefox or Safari.");
+  try {
+    const store = await window.caches?.open("paper-eagle-" + VERSION).catch(() => null);
+    const queue = Object.values(FILES).flat(), blobs = new Map();
+    await Promise.all(Array.from({ length: 4 }, async () => { for (let p; (p = queue.shift()); ) blobs.set(p[0], await part(p, store)); }));
+    say("Unfolding the paper");
+    const whole = async (key, type) => {
+      const zipped = new Blob(FILES[key].map(p => blobs.get(p[0])));
+      const bytes = await new Response(zipped.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      return URL.createObjectURL(new Blob([bytes], { type }));
+    };
+    const dataUrl = await whole("data", "application/octet-stream"), codeUrl = await whole("code", "application/wasm"), frameworkUrl = await whole("framework", "text/javascript");
+    progress(.75);
+    say("Raising the curtain");
+    window.unity = await createUnityInstance(canvas, {
+      dataUrl, codeUrl, frameworkUrl, streamingAssetsUrl: "", companyName: "Black Company", productName: "Paper Eagle", productVersion: "1.0", arguments: [],
+      devicePixelRatio: Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.7e6 / (screen.width * screen.height))), // never more pixels than about 2560 x 1440
+      showBanner: (text, type) => { console.log("[unity " + type + "] " + text); if (type === "error") say(text); },
+    }, k => progress(.75 + k * .25));
+    $("boot").style.opacity = 0;
+    setTimeout(() => $("boot").remove(), 500);
+    canvas.focus();
+    for (const name of await window.caches?.keys() ?? []) if (name.startsWith("paper-eagle-") && name !== "paper-eagle-" + VERSION && name !== "paper-eagle-pages") caches.delete(name);
+    navigator.storage?.persist?.().catch(() => {});
+    navigator.serviceWorker?.register("../sw.js").catch(() => {});
+  } catch (e) {
+    console.error(e);
+    say(String(e?.message || e));
+  }
+}
+
+const PLAIN = new Set(["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab", "Backspace"]), WITH_CTRL = new Set(["KeyA", "KeyS", "KeyD", "KeyE", "KeyF", "KeyJ", "KeyK", "KeyL", "KeyQ"]);
+let ctrl = false;
+addEventListener("keydown", e => { ctrl = e.ctrlKey; if (PLAIN.has(e.code) || (e.ctrlKey && WITH_CTRL.has(e.code))) e.preventDefault(); });
+addEventListener("keyup", e => { ctrl = e.ctrlKey; });
+addEventListener("blur", () => { ctrl = false; });
+// Ctrl hurries a scene along and W walks, and the two together close the tab. Ask first.
+addEventListener("beforeunload", e => { if (ctrl) e.preventDefault(); });
+addEventListener("focus", () => canvas.focus());
+addEventListener("pointerdown", () => canvas.focus());
+addEventListener("contextmenu", e => e.preventDefault());
+start();
+</script>
+</body>
+</html>

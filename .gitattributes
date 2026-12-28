@@ -1,2 +1,5 @@
 # Keep the game export byte for byte as Godot wrote it.
 site/wee-knight/play/** -text
+
+# The same for Paper Eagle, a Unity build.
+site/paper-eagle/play/** -text
