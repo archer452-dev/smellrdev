@@ -95,6 +95,16 @@ function element(tag, className, ...children) {
   return e;
 }
 
+function opgg({ name, riotId, region }) {
+  const tag = riotId.lastIndexOf("#");
+  const link = element("a", "opgg", "OP.GG");
+  link.href = `https://op.gg/lol/summoners/${region}/${encodeURIComponent(`${riotId.slice(0, tag)}-${riotId.slice(tag + 1)}`)}`;
+  link.target = "_blank";
+  link.rel = "noreferrer";
+  link.setAttribute("aria-label", `${name} on OP.GG`);
+  return link;
+}
+
 function standings(board) {
   const lastYear = `${new Date(board.startsAt).getUTCFullYear() - 1} rank`;
   const weekAgo = today(board.timezone) - 7;
@@ -106,7 +116,7 @@ function standings(board) {
   };
   const columns = [
     ["", "place", p => [String(p.place)]],
-    ["Player", "player-name", p => [p.name, element("small", "", p.riotId)]],
+    ["Player", "player-name", p => [p.name, element("small", "", `${p.riotId} `, opgg(p))]],
     ...board.started ? [
       ["LP gained", "number gained", p => [signed.format(p.gained)]],
       ["Past 7 days", "number extra", p => [signed.format(p.gained - gainedBy(p, weekAgo))]],
@@ -165,9 +175,9 @@ function climb(board) {
   function draw() {
     const width = box.clientWidth, narrow = width < 600, height = narrow ? 340 : 460;
     const measure = document.createElement("canvas").getContext("2d");
-    measure.font = '600 14px "Archivo", sans-serif';
+    measure.font = '700 15px "Courier Prime", monospace';
     const nameWidth = Math.min(width * .3, Math.max(...players.map(p => measure.measureText(p.name).width)));
-    const plot = { left: tiers && narrow ? 32 : 74, right: width - nameWidth - 26, top: 8, bottom: height - 30 };
+    const plot = { left: tiers && narrow ? 28 : 88, right: width - nameWidth - 26, top: 8, bottom: height - 30 };
     const x = d => plot.left + (d - first) / (last - first) * (plot.right - plot.left);
     const y = lp => plot.bottom - (lp - lowest) / (top - lowest) * (plot.bottom - plot.top);
     const chart = svg("svg", { height, viewBox: `0 0 ${width} ${height}`, tabindex: 0, role: "img",
@@ -275,7 +285,7 @@ function show(board) {
   race.querySelector(".race-clock").textContent = clock(board);
   race.querySelector(".race-checked").textContent = `Ranks checked ${ago(board.checkedAt)}.`;
   standings(board);
-  document.fonts.load('600 14px "Archivo"').finally(() => climb(board));
+  document.fonts.load('700 15px "Courier Prime"').finally(() => climb(board));
 }
 
 const BROKEN = "The leaderboard didn't load. Try again in a few minutes.";

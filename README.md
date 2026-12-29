@@ -74,8 +74,12 @@ privacy policy too.
 
 `encrypt.py` in that repo and `leaderboard.js` here have to agree on the encryption, so change them together.
 
+The page has its own look, in `leaderboard.css`: Courier Prime (also under the SIL Open Font License), blues only, and
+gorillas swimming behind everything. `swimmers.js` moves them, and `assets/gorillas.py` draws them. `floor.png`,
+`seabed.png` and `wordmark.png` in that folder are the shared pictures with the sand turned blue.
+
 ## The look
 
 It follows the studio logo, not the look of any one game: dark water, sand lettering, one square pixel grid. The name
 is spelled "Smellr" everywhere to match the domain. A heading with `class="pixel-type"` is redrawn in the sand
-lettering. The page font is Archivo, under the SIL Open Font License.
+lettering. The page font is Archivo, under the SIL Open Font License. The leaderboard is the exception.

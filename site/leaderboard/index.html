@@ -7,21 +7,25 @@
 <meta name="description" content="A year-long race up the League of Legends ladder, for friends of Smellr Dev.">
 <!-- For friends only, so keep it out of search. The standings themselves are encrypted. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#01121b">
+<meta name="theme-color" content="#02405a">
 <link rel="canonical" href="https://smellrdev.com/leaderboard/">
 <link rel="icon" href="../favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/courier-prime.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/courier-prime-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="leaderboard.css">
+<script src="swimmers.js" type="module"></script>
 <script src="leaderboard.js" type="module"></script>
 </head>
 <body>
 
+<div class="water" aria-hidden="true"><canvas></canvas></div>
+
 <header class="bar">
-  <a href="../"><img src="../assets/wordmark-small.png" width="158" height="21" alt="Smellr Dev, all games"></a>
+  <a href="../"><img src="wordmark.png" width="158" height="21" alt="Smellr Dev, all games"></a>
   <button class="burger" type="button" popovertarget="menu" aria-label="Menu"></button>
-  <nav class="menu sandframe" id="menu" aria-label="Site" popover>
+  <nav class="menu" id="menu" aria-label="Site" popover>
     <a href="../">Games</a>
     <a href="./" aria-current="page">Leaderboard</a>
   </nav>
@@ -30,7 +34,7 @@
 <!-- The standings are an encrypted file that a job in the private smellrrankleaderboard repo replaces every 30 minutes. -->
 <main class="race" data-standings="https://raw.githubusercontent.com/archer452-dev/smellrdev/rank-data/leaderboard.json">
   <div class="race-top">
-    <h1 class="pixel-type">Leaderboard</h1>
+    <h1>Leaderboard</h1>
     <p class="race-clock"></p>
   </div>
   <p class="pitch">Everyone starts 2027 at Iron IV. Whoever has gained the most Solo/Duo LP when the year ends wins.</p>

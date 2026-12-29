@@ -262,87 +262,9 @@ tbody th { font-weight: 600; }
 
 .lost { padding: 72px var(--gutter) 96px; }
 
-/* ---- Leaderboard ---- */
-
-.race { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 88px; }
-.race-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0 32px; }
-.race-top .pixel-type { flex: 1 1 280px; }
-.race-clock { margin: 0 0 20px; font-size: 1.1875rem; color: var(--light); }
-.race .pitch { max-width: 44ch; }
-.race-note:empty { display: none; }
-
-.lock { margin-top: 40px; }
-.lock label { display: block; margin-bottom: 14px; font-size: 1.1875rem; }
-.lock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-bottom: 16px; }
-.lock input {
-  flex: 0 1 400px;
-  min-width: 0;
-  width: 100%;
-  height: 56px;
-  padding: 0 16px;
-  border: 2px solid var(--dim);
-  border-radius: 0;
-  background: var(--shallow);
-  color: var(--pale);
-  font: 400 1.1875rem "Archivo", system-ui, sans-serif;
-}
-
-.standings { margin: 36px 0 0; font-variant-numeric: tabular-nums; }
-.standings th, .standings td { padding: 16px 24px 16px 0; vertical-align: middle; }
-.standings thead th { padding-block: 0 10px; }
-.standings :is(th, td):last-child { padding-right: 0; }
-.standings .number { text-align: right; }
-.standings .place { width: 64px; font: 900 1.5rem/1 "Archivo Wide", "Archivo", sans-serif; color: var(--light); }
-.standings .player-name { font-size: 1.1875rem; }
-.standings small { display: block; font-size: .9375rem; font-weight: 400; color: var(--light); }
-.standings .gained { font-size: 1.5rem; font-weight: 700; }
-.standings tr.leading :is(.place, .gained) { color: var(--sand); }
-@media (max-width: 799px) {
-  /* Each player becomes a block: place, name and LP on top, the rest labelled underneath. */
-  .standings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .standings, .standings tbody { display: block; }
-  .standings tr { display: grid; grid-template-columns: 40px 1fr auto; gap: 2px 8px; align-items: center; padding: 18px 0; border-bottom: 2px solid var(--shallow); }
-  .standings :is(th, td) { padding: 0; border: 0; }
-  .standings .place { width: auto; }
-  .standings .extra { display: flex; grid-column: 2 / -1; justify-content: space-between; gap: 16px; text-align: right; }
-  .standings .extra::before { content: attr(data-label); color: var(--light); }
-  .standings .extra small { display: inline; margin-left: 8px; }
-  .standings .gained + .extra { margin-top: 8px; }
-}
-
-.climb { margin-top: 64px; }
-.climb-chart { position: relative; }
-.climb svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
-.climb text { fill: var(--light); font: 400 14px "Archivo", system-ui, sans-serif; }
-.climb text.name { fill: var(--pale); font-weight: 600; }
-.climb .line { fill: none; stroke: #5aa9c9; stroke-width: 2; shape-rendering: crispEdges; }
-.climb .bubble { fill: var(--light); }
-.climb .shine { fill: var(--pale); }
-.climb .on .line { stroke: var(--sand); stroke-width: 3; }
-.climb .on .bubble { fill: var(--sand); }
-.climb .leader { stroke: var(--dim); }
-.climb .cross { stroke: var(--light); shape-rendering: crispEdges; }
-.climb-tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 10px 14px;
-  border: 2px solid var(--dim);
-  background: var(--water);
-  font-size: .9375rem;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.climb-tip p { margin: 0; color: var(--light); }
-.climb-tip b { display: inline-block; min-width: 52px; color: var(--pale); }
-.climb-tip .on, .climb-tip .on b { color: var(--sand); }
-.race-checked { margin: 40px 0 0; }
-.race-about { margin-top: 72px; }
-.riot { max-width: 88ch; font-size: .875rem; }
-
 /* ---- Terms and privacy ---- */
 
+.riot { max-width: 88ch; font-size: .875rem; }
 .legal { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 88px; }
 .legal .pitch { max-width: 48ch; }
 .legal h2:not(.pixel-type) { margin-top: 44px; }

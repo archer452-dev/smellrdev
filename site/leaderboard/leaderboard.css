@@ -1,0 +1,143 @@
+/* The leaderboard has its own look: typewriter lettering over open water, and none of the studio's sand.
+   This comes after site.css and changes the shared parts (menu, button, seabed) for this page only. */
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/courier-prime.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../assets/fonts/courier-prime-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --type: "Courier Prime", "Courier New", monospace;
+  --deep: #001c2b;
+  --bright: #62dcff;
+  --rule: rgb(146 208 232 / .24);
+}
+
+html { background: var(--deep); }
+body {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#02405a, var(--deep) 1100px) var(--deep);
+  font: 400 1.125rem/1.5 var(--type);
+  text-shadow: 0 0 5px var(--deep); /* keeps words clear of whoever swims behind them */
+}
+
+/* swimmers.js paints this: the water and the gorillas, one canvas pixel per square of the grid. */
+.water { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.water canvas { display: block; image-rendering: pixelated; }
+
+/* ---- Shared parts, without the sand ---- */
+
+.burger::before { background: var(--pale); clip-path: path("M0 0H36V4H0Z M0 12H36V16H0Z M0 24H36V28H0Z"); }
+.burger:hover::before, .burger:has(+ :popover-open)::before { background: var(--bright); }
+.menu { border: 2px solid var(--light); padding: 14px 22px; background: var(--deep); }
+.menu a { color: var(--pale); font: 700 1.125rem/1.4 var(--type); text-transform: none; }
+.menu a:hover { color: var(--bright); }
+
+.button { text-shadow: none; min-width: 0; height: 56px; padding: 3px 32px 0; background: var(--pale); font: 700 1.1875rem var(--type); text-transform: none; }
+.button::before { content: none; }
+.button:hover { background: var(--bright); }
+.text-button { font: inherit; text-align: left; }
+
+.seabed { color: var(--light); background-color: #08344a; background-image: url("floor.png"); }
+.seabed::before { background-image: url("seabed.png"); }
+.seabed a:hover { color: var(--pale); }
+.seabed :focus-visible { outline-color: var(--light); }
+
+h2:not(.pixel-type) { color: var(--pale); font: 700 1.375rem/1.4 var(--type); }
+
+/* ---- Top of the page ---- */
+
+.race { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 88px; }
+.race-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 32px; margin-bottom: 20px; }
+.race h1 { margin: 0; font: 700 clamp(2.75rem, 7vw, 4.75rem)/1.05 var(--type); letter-spacing: -.05em; }
+.race-clock { margin: 0; color: var(--light); }
+.race .pitch { max-width: 46ch; font-size: 1.25rem; line-height: 1.45; }
+.race-note:empty { display: none; }
+
+.lock { margin-top: 40px; }
+.lock label { display: block; margin-bottom: 14px; }
+.lock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+.lock input {
+  flex: 0 1 400px;
+  min-width: 0;
+  width: 100%;
+  height: 56px;
+  padding: 3px 16px 0;
+  border: 2px solid var(--light);
+  border-radius: 0;
+  background: var(--water);
+  color: var(--pale);
+  font: 400 1.1875rem var(--type);
+}
+
+/* ---- Standings ---- */
+
+.standings { margin: 36px 0 0; }
+.standings th, .standings td { padding: 16px 20px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.standings thead th { padding-block: 0 8px; border-bottom: 2px solid var(--light); font-size: 1rem; white-space: nowrap; }
+.standings :is(th, td):last-child { padding-right: 0; }
+.standings .number { text-align: right; white-space: nowrap; }
+.standings .place { width: 52px; font-size: 1.5rem; font-weight: 700; color: var(--light); }
+.standings .player-name { font-size: 1.25rem; font-weight: 700; }
+.standings small { display: block; font-size: 1rem; font-weight: 400; color: var(--light); }
+.standings .opgg { display: inline-block; margin-left: .75ch; padding: 2px 0; color: var(--bright); }
+.standings .opgg:hover { color: var(--pale); }
+.standings .gained { font-size: 1.5rem; font-weight: 700; }
+.standings tr.leading :is(.place, .gained) { color: var(--bright); }
+@media (max-width: 899px) {
+  /* Each player becomes a block: place, name and LP on top, the rest labelled underneath. */
+  .standings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .standings, .standings tbody { display: block; }
+  .standings { border-top: 2px solid var(--light); }
+  .standings tr { display: grid; grid-template-columns: 32px 1fr auto; gap: 2px 8px; align-items: center; padding: 18px 0 16px; border-bottom: 1px solid var(--rule); }
+  .standings :is(th, td) { padding: 0; border: 0; }
+  .standings .place { width: auto; }
+  .standings .opgg { margin-left: 0; }
+  .standings .extra { display: flex; flex-wrap: wrap; grid-column: 2 / -1; justify-content: space-between; gap: 0 16px; text-align: right; }
+  .standings .extra span { margin-left: auto; }
+  .standings .extra::before { content: attr(data-label); color: var(--light); }
+  .standings .extra small { display: inline; margin-left: 1ch; }
+  .standings .gained + .extra { margin-top: 8px; }
+}
+
+/* ---- The climb ---- */
+
+.climb { margin-top: 64px; }
+.climb-chart { position: relative; }
+.climb svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.climb text { fill: var(--light); font: 400 15px var(--type); }
+.climb text.name { fill: var(--pale); font-weight: 700; }
+.climb .line { fill: none; stroke: #4b93b3; stroke-width: 2; shape-rendering: crispEdges; }
+.climb .bubble { fill: var(--light); }
+.climb .shine { fill: var(--pale); }
+.climb .on .line { stroke: var(--bright); stroke-width: 3; }
+.climb .on .bubble { fill: var(--bright); }
+.climb .on .name { fill: var(--bright); }
+.climb .leader { stroke: var(--dim); }
+.climb .cross { stroke: var(--light); shape-rendering: crispEdges; }
+.climb-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 10px 14px 8px;
+  border: 2px solid var(--light);
+  background: var(--water);
+  font-size: 1rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.climb-tip p { margin: 0; color: var(--light); }
+.climb-tip b { display: inline-block; min-width: 5ch; margin-right: .5ch; text-align: right; color: var(--pale); }
+.climb-tip .on, .climb-tip .on b { color: var(--bright); }
+
+.race-checked { margin: 40px 0 0; }
+.race-about { margin-top: 72px; }
