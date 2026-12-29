@@ -55,6 +55,21 @@ Godot games on one site keep their saves in one browser database, and a tab that
 about. Playing two games at once can therefore wipe a save, so each new game should use a database of its own. `docs/web.md`
 in `game1` says how.
 
+The menu at the top is written out in every page, so a new page needs a copy of it, from `<button class="burger">` to
+`</nav>`.
+
+## Leaderboard
+
+`site/leaderboard/` is a League of Legends race between friends, behind a passcode. The page is public but the standings
+aren't: they're encrypted, and the passcode decrypts them in the browser. **Never put names, Riot IDs or ranks in this
+repo.** They belong in the private `smellrrankleaderboard` repo, which also explains how to add players and change the
+passcode.
+
+A job there replaces the `rank-data` branch here every 30 minutes with one encrypted file, which the page reads straight
+from GitHub. Leave that branch alone, and don't merge it. The site isn't published again when it changes.
+
+`encrypt.py` in that repo and `leaderboard.js` here have to agree on the encryption, so change them together.
+
 ## The look
 
 It follows the studio logo, not the look of any one game: dark water, sand lettering, one square pixel grid. The name

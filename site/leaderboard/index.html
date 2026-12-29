@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard | Smellr Dev</title>
+<meta name="description" content="A year-long race up the League of Legends ladder, for friends of Smellr Dev.">
+<!-- For friends only, so keep it out of search. The standings themselves are encrypted. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#01121b">
+<link rel="canonical" href="https://smellrdev.com/leaderboard/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+<script src="leaderboard.js" type="module"></script>
+</head>
+<body>
+
+<header class="bar">
+  <a href="../"><img src="../assets/wordmark-small.png" width="158" height="21" alt="Smellr Dev, all games"></a>
+  <button class="burger" type="button" popovertarget="menu" aria-label="Menu"></button>
+  <nav class="menu sandframe" id="menu" aria-label="Site" popover>
+    <a href="../">Games</a>
+    <a href="./" aria-current="page">Leaderboard</a>
+  </nav>
+</header>
+
+<!-- The standings are an encrypted file that a job in the private smellrrankleaderboard repo replaces every 30 minutes. -->
+<main class="race" data-standings="https://raw.githubusercontent.com/archer452-dev/smellrdev/rank-data/leaderboard.json">
+  <div class="race-top">
+    <h1 class="pixel-type">Leaderboard</h1>
+    <p class="race-clock"></p>
+  </div>
+  <p class="pitch">Everyone starts 2027 at Iron IV. Whoever has gained the most Solo/Duo LP when the year ends wins.</p>
+
+  <form class="lock" hidden>
+    <label for="passcode">This race is just for friends. Enter the passcode to see it.</label>
+    <div class="lock-row">
+      <input id="passcode" type="text" required autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="lock-note">
+      <button class="button" type="submit">Open</button>
+    </div>
+  </form>
+  <p class="race-note" id="lock-note" role="status"></p>
+  <noscript><p>Turn on JavaScript to see the leaderboard.</p></noscript>
+
+  <div class="race-open" hidden>
+    <table class="standings">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+    <section class="climb" hidden>
+      <h2>The climb</h2>
+      <div class="climb-chart"></div>
+    </section>
+    <p class="needs race-checked"></p>
+    <button class="text-button" type="button" data-lock>Forget the passcode on this device</button>
+  </div>
+</main>
+
+<footer class="seabed">
+  <p><a href="../">Smellr Dev. Co.</a></p>
+  <p class="riot">The Smellr Dev leaderboard isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</footer>
+
+</body>
+</html>
