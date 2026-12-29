@@ -338,6 +338,7 @@ tbody th { font-weight: 600; }
 .climb-tip b { display: inline-block; min-width: 52px; color: var(--pale); }
 .climb-tip .on, .climb-tip .on b { color: var(--sand); }
 .race-checked { margin: 40px 0 0; }
+.race-about { margin-top: 72px; }
 .riot { max-width: 88ch; font-size: .875rem; }
 
 /* ---- The bottom ---- */
