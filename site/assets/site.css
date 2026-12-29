@@ -341,6 +341,14 @@ tbody th { font-weight: 600; }
 .race-about { margin-top: 72px; }
 .riot { max-width: 88ch; font-size: .875rem; }
 
+/* ---- Terms and privacy ---- */
+
+.legal { max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter) 88px; }
+.legal .pitch { max-width: 48ch; }
+.legal h2:not(.pixel-type) { margin-top: 44px; }
+.legal ul { max-width: 60ch; margin: 0 0 1em; padding-left: 1.2em; }
+.legal li { margin-bottom: .4em; }
+
 /* ---- The bottom ---- */
 
 .seabed {

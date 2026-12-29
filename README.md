@@ -68,6 +68,10 @@ passcode.
 A job there replaces the `rank-data` branch here every 30 minutes with one encrypted file, which the page reads straight
 from GitHub. Leave that branch alone, and don't merge it. The site isn't published again when it changes.
 
+`site/discord-bot/` has the terms and privacy policy for the Discord bot that posts the leaderboard. They're unlisted, so
+don't link to them from the rest of the site. If the bot or the leaderboard starts saving something new, update the
+privacy policy too.
+
 `encrypt.py` in that repo and `leaderboard.js` here have to agree on the encryption, so change them together.
 
 ## The look
