@@ -58,6 +58,16 @@ in `game1` says how.
 The menu at the top is written out in every page, so a new page needs a copy of it, from `<button class="burger">` to
 `</nav>`.
 
+## FrippyKart
+
+`site/frippykart/` is only the way in to FrippyKart, which is for friends and behind a password. The game isn't in this
+repo: a Cloudflare Worker at `kart.smellrdev.com` hands it out, and only to browsers that gave it the right password.
+**Never put the password, or names or pictures from the game, in this repo.** The game's own project, `smellierkart`, has
+the server, and its README says how to change the password.
+
+The page is linked from the menu and nowhere else, and asks to be left out of search. To try it on this computer, run
+that project's server too (`npm run dev` in its `server/` folder).
+
 ## Leaderboard
 
 `site/leaderboard/` is a League of Legends race between friends, behind a passcode. The page is public but the standings

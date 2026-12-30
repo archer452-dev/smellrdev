@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrippyKart | Smellr Dev</title>
+<!-- For friends only, so keep it out of search. The game itself is on another server, which asks for the password. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#01121b">
+<link rel="canonical" href="https://smellrdev.com/frippykart/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://kart.smellrdev.com" crossorigin="use-credentials">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="frippykart.css">
+<script src="../assets/site.js" defer></script>
+<script src="frippykart.js" type="module"></script>
+</head>
+<body class="game-page">
+
+<header class="bar">
+  <a href="../"><img src="../assets/wordmark-small.png" width="158" height="21" alt="Smellr Dev, all games"></a>
+  <button class="burger" type="button" popovertarget="menu" aria-label="Menu"></button>
+  <nav class="menu sandframe" id="menu" aria-label="Site" popover>
+    <a href="../">Games</a>
+    <a href="../leaderboard/">Leaderboard</a>
+    <a href="./" aria-current="page">FrippyKart</a>
+  </nav>
+</header>
+
+<!-- This repo is public. Nothing about what's in the game, or who, goes on this page. -->
+<main>
+  <div class="under">
+    <h1 class="pixel-type">FrippyKart</h1>
+    <button class="text-button" type="button" data-full hidden>Fullscreen</button>
+  </div>
+  <form class="door" hidden>
+    <label for="password">This game is just for friends. Enter the password to play.</label>
+    <div class="door-row">
+      <input id="password" type="password" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="door-note">
+      <button class="button" type="submit">Play</button>
+    </div>
+  </form>
+  <p class="door-note" id="door-note" role="status"></p>
+  <noscript><p class="door-note">Turn on JavaScript to play.</p></noscript>
+</main>
+
+<footer class="seabed">
+  <p><a href="../">Smellr Dev. Co.</a></p>
+</footer>
+
+</body>
+</html>

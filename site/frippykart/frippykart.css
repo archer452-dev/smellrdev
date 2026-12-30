@@ -1,0 +1,17 @@
+.door, .door-note { max-width: 1160px; margin-inline: auto; }
+.door { margin-top: 28px; }
+.door label { display: block; margin-bottom: 14px; font-size: 1.3125rem; line-height: 1.42; }
+.door-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 16px; }
+.door input {
+  width: min(100%, 340px);
+  height: 57px;
+  padding: 0 16px;
+  border: 2px solid var(--dim);
+  border-radius: 0;
+  background: var(--shallow);
+  color: var(--pale);
+  font: 600 1.25rem/1 "Archivo", system-ui, sans-serif;
+}
+.door input:focus-visible { outline-offset: 0; }
+.door .button:disabled { opacity: .5; cursor: default; }
+.door-note { min-height: 1.55em; color: var(--sand); }
