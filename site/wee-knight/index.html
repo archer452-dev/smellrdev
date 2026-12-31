@@ -33,15 +33,11 @@
 
 <main>
   <!-- site.js puts the game in here when Play is pressed, so nobody downloads it by just visiting. -->
-  <section class="player sandframe" data-game="play/index.html" data-title="Wee Knight" aria-label="Wee Knight">
+  <section class="player sandframe" data-game="play/index.html" data-title="Wee Knight" data-controls="wee-knight" aria-label="Wee Knight">
     <img src="cover.webp" width="1600" height="900" alt="A small knight in a nightgown, a helmet and a nightcap stands on a moonlit clifftop, relieving himself onto a sleeping dragon.">
     <div class="start">
       <button class="button" type="button" data-play>Play</button>
       <p class="needs">About 13 MB to load the first time.</p>
-    </div>
-    <div class="start-touch">
-      <p>Wee Knight needs a keyboard and mouse, or a gamepad. Open this page on a computer to play.</p>
-      <button class="text-button" type="button" data-play>Load it anyway</button>
     </div>
     <noscript><p class="no-script">Turn on JavaScript to play.</p></noscript>
   </section>
@@ -61,7 +57,17 @@
     </section>
     <section>
       <h2>Controls</h2>
-      <table>
+      <table class="on-phone">
+        <tbody>
+          <tr><th scope="row">Move</th><td>Left thumb, anywhere on that side</td></tr>
+          <tr><th scope="row">Aim and pee</th><td>Right thumb. Hold it to pee, let go to hold it in.</td></tr>
+          <tr><th scope="row">Roll</th><td>The blue button. The dots are the rolls you have left.</td></tr>
+          <tr><th scope="row">Interact</th><td>The green button, when there's something near</td></tr>
+          <tr><th scope="row">Pause</th><td>Top right</td></tr>
+        </tbody>
+      </table>
+      <p class="needs on-phone">Hold your phone sideways. Going back a page leaves the game waiting here.</p>
+      <table class="off-phone">
         <thead><tr><td></td><th scope="col">Keyboard and mouse</th><th scope="col">Gamepad</th></tr></thead>
         <tbody>
           <tr><th scope="row">Move</th><td>WASD or arrows</td><td>Left stick</td></tr>
@@ -73,7 +79,7 @@
           <tr><th scope="row">Lighting</th><td>F1, or in Options</td><td>In Options</td></tr>
         </tbody>
       </table>
-      <p class="needs">In fullscreen, pause with P. Esc leaves fullscreen.</p>
+      <p class="needs off-phone">In fullscreen, pause with P. Esc leaves fullscreen. You can play on a phone too: the controls are on the screen.</p>
     </section>
   </div>
 

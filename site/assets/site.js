@@ -149,9 +149,11 @@ async function pixelType(headings) {
 
 function player(box) {
   const full = document.querySelector("[data-fullscreen]");
+  const phone = matchMedia("(pointer: coarse)").matches;
   let frame;
 
   function play() {
+    if (phone) fill();
     if (frame) return;
     frame = document.createElement("iframe");
     frame.title = box.dataset.title;
@@ -160,7 +162,52 @@ function player(box) {
     frame.addEventListener("load", () => frame.contentWindow.focus());
     box.append(frame);
     box.classList.add("playing");
-    if (full && document.fullscreenEnabled) full.hidden = false;
+    if (phone) controls(); else if (full && document.fullscreenEnabled) full.hidden = false;
+  }
+
+  /* On a phone the game takes the whole screen, and lies on its side if the phone is upright. Back gives the page back
+     with the game as it was left. */
+
+  let awake;
+  const stay = () => navigator.wakeLock?.request("screen").then((lock) => { awake = lock; }, () => {});
+  async function fill() {
+    history.pushState({ game: true }, "");
+    box.classList.add("whole", "playing");
+    document.documentElement.classList.add("still");
+    frame?.contentWindow.thumbs?.leave?.(false);
+    stay();
+    try {
+      await box.requestFullscreen({ navigationUI: "hide" });
+      await screen.orientation.lock("landscape");
+    } catch { /* iPhones do neither */ }
+  }
+  function shrink() {
+    if (!box.classList.contains("whole")) return;
+    box.classList.remove("whole", "playing");
+    document.documentElement.classList.remove("still");
+    frame.contentWindow.thumbs?.leave?.(true);
+    awake?.release().catch(() => {});
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    box.querySelector("[data-play]").textContent = "Carry on";
+    box.querySelector(".start .needs").hidden = true;
+  }
+  if (phone) {
+    addEventListener("popstate", shrink);
+    // Phones drop it whenever the page is out of sight.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && box.classList.contains("whole")) stay(); });
+  }
+
+  /* touch.js goes into the game's own page, because a phone won't share out the fingers of one hand between two. */
+  function controls() {
+    const wait = setInterval(() => {
+      const page = frame.contentDocument;
+      if (!page || page.URL === "about:blank" || page.readyState === "loading") return;
+      clearInterval(wait);
+      const script = page.createElement("script");
+      script.src = new URL("touch.js", assets);
+      script.dataset.game = box.dataset.controls;
+      page.body.append(script);
+    }, 30);
   }
 
   box.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", play));
@@ -172,7 +219,7 @@ function player(box) {
   // Play on the home page links here with #play, so one press is enough.
   if (location.hash === "#play") {
     history.replaceState(null, "", location.pathname);
-    if (!matchMedia("(hover: none) and (pointer: coarse)").matches) play();
+    if (!phone) play(); // there it takes a tap to fill the screen
   }
 }
 

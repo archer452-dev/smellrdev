@@ -42,12 +42,33 @@ The build is gzipped and cut into 8 MB parts, because GitHub takes no file over 
 `sw.js` lets the page open without internet after the first load. It only covers `/paper-eagle/`. Saves are in
 `localStorage`, under names that start with `papereagle.`.
 
+The tool writes `sw.js` without `../assets/touch.js` in its `KEEP` list, because it doesn't know about the phone controls
+yet. Add it back, or phones have no controls without internet.
+
 GitHub Pages allows about 100 GB of downloads a month, which is roughly 1,000 first-time players of this game.
+
+## On a phone
+
+When Play is tapped on a phone, `site.js` gives the game the whole screen, lies it on its side if the phone is upright,
+and adds `assets/touch.js` to the game's page. That draws the sticks and buttons and hands them to the game as a gamepad.
+It's added from outside, so updating a game's `play/` folder can't lose it. Going back a page shrinks the game and keeps
+it as it was. A real gamepad or keyboard hides the controls until the next touch.
+
+Which controls a game gets is `data-controls` on its `.player`, which has to be a name in `GAME` at the top of `touch.js`.
+
+- **Wee Knight** has its own half of this (`docs/phones.md` in its project). It says what the thumbs can do right now, so
+  the controls hide in menus and the green button names what's near. It has to be version 1.3 from December 2026 or later.
+- **Paper Eagle** knows nothing about it. Its controls are always up, and a tap on the picture goes in as a mouse click,
+  which is how its menus work. The Y button waits until the save reaches Egypt. If its saves change shape, look at how
+  `touch.js` reads `papereagle.eagle`.
+
+To try it on a computer, use the browser's phone mode (F12, then the phone and tablet button) and reload.
 
 ## Add a game
 
 1. Copy `site/wee-knight/` to a new folder, put the game's web build in its `play/` folder, and change the words and
-   pictures in its `index.html`. The cover is 1600 × 900 and `share.jpg` is 1200 × 630.
+   pictures in its `index.html`. The cover is 1600 × 900 and `share.jpg` is 1200 × 630. For a phone, add its controls to
+   `touch.js` and name them in `data-controls`.
 2. Add its `play/` folder to `.gitattributes`.
 3. In `site/index.html`, copy the `<article class="game">` block and point it at the new folder.
 

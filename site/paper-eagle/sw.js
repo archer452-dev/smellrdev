@@ -3,7 +3,7 @@
 // It only looks after /paper-eagle/. Pages always come from the network when there is one, so an update shows up at once.
 const PAGES = "paper-eagle-pages";
 const KEEP = ["./", "play/index.html", "play/loader.js", "play/logo.webp", "cover.webp", "../favicon.png",
-  "../assets/site.css", "../assets/site.js", "../assets/wordmark-small.png", "../assets/sand.png", "../assets/frame.png", "../assets/seabed.png", "../assets/specks.png",
+  "../assets/site.css", "../assets/site.js", "../assets/touch.js", "../assets/wordmark-small.png", "../assets/sand.png", "../assets/frame.png", "../assets/seabed.png", "../assets/specks.png",
   "../assets/fonts/archivo.woff2", "../assets/fonts/archivo-wide.woff2"];
 
 addEventListener("install", e => {

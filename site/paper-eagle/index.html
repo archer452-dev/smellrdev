@@ -33,15 +33,11 @@
 
 <main>
   <!-- site.js puts the game in here when Play is pressed, so nobody downloads it by just visiting. -->
-  <section class="player sandframe" data-game="play/index.html" data-title="Paper Eagle" aria-label="Paper Eagle">
+  <section class="player sandframe" data-game="play/index.html" data-title="Paper Eagle" data-controls="paper-eagle" aria-label="Paper Eagle">
     <img src="cover.webp" width="1600" height="900" alt="The Paper Eagle title, a black eagle in a gold crown, beside a masked hussar in a skull-badged shako. Behind them a bridge burns under a huge moon.">
     <div class="start">
       <button class="button" type="button" data-play>Play</button>
-      <p class="needs">About 98 MB to load the first time.</p>
-    </div>
-    <div class="start-touch">
-      <p>Paper Eagle needs a keyboard, or a gamepad. Open this page on a computer to play.</p>
-      <button class="text-button" type="button" data-play>Load it anyway (98 MB)</button>
+      <p class="needs">About 98 MB to load the first time.<span class="on-phone"> Best on Wi-Fi.</span></p>
     </div>
     <noscript><p class="no-script">Turn on JavaScript to play.</p></noscript>
   </section>
@@ -61,7 +57,23 @@
     </section>
     <section>
       <h2>Controls</h2>
-      <table>
+      <table class="on-phone">
+        <tbody>
+          <tr><th scope="row">Move</th><td>Left thumb</td></tr>
+          <tr><th scope="row">Menus</th><td>Tap what you want, or use the left thumb and A</td></tr>
+          <tr><th scope="row">Jump</th><td>A</td></tr>
+          <tr><th scope="row">Strike and guard in battle</th><td>A, on the beat</td></tr>
+          <tr><th scope="row">Sabre</th><td>X</td></tr>
+          <tr><th scope="row">Talk, open, use</th><td>B</td></tr>
+          <tr><th scope="row">Hurry a scene along</th><td>Hold B</td></tr>
+          <tr><th scope="row">Pose</th><td>Hold LB</td></tr>
+          <tr><th scope="row">Shadow Step, later</th><td>RB</td></tr>
+          <tr><th scope="row">Sunflare, later</th><td>Y, which turns up when you need it</td></tr>
+          <tr><th scope="row">Menu</th><td>The three lines at the top</td></tr>
+        </tbody>
+      </table>
+      <p class="needs on-phone">Hold your phone sideways. Going back a page leaves the game waiting here.</p>
+      <table class="off-phone">
         <thead><tr><td></td><th scope="col">Keyboard and mouse</th><th scope="col">Gamepad</th></tr></thead>
         <tbody>
           <tr><th scope="row">Move</th><td>WASD or arrows</td><td>Left stick</td></tr>
@@ -76,7 +88,7 @@
           <tr><th scope="row">Hurry a scene along</th><td>Hold Ctrl</td><td>Hold B</td></tr>
         </tbody>
       </table>
-      <p class="needs">In fullscreen, open the menu with Tab. Esc leaves fullscreen.</p>
+      <p class="needs off-phone">In fullscreen, open the menu with Tab. Esc leaves fullscreen. You can play on a phone too: the controls are on the screen.</p>
     </section>
   </div>
 
