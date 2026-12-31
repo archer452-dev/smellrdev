@@ -73,6 +73,8 @@ a:hover { color: var(--pale); }
 .wordmark { width: 100%; max-width: none; }
 /* On shorter screens, lose some of the water over his head so the first game's Play button fits. */
 @media (min-width: 940px) and (max-height: 960px) { .deep-picture { margin-top: calc(-16 * var(--u)); } }
+/* A phone on its side is wide but very short. */
+@media (max-height: 480px) { :root { --u: 1px; } }
 .lead { margin: 20px auto 0; padding: 0 var(--gutter); font-size: 1.1875rem; color: var(--light); }
 
 .games { max-width: 1240px; margin: 0 auto; padding: 40px var(--gutter) 88px; }

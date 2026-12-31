@@ -21,7 +21,7 @@ async function ask(path, options = {}) {
 function play() {
   // An invitation's lobby code is after the #, and goes along.
   const url = `${GAME}/${location.hash}`;
-  if (matchMedia("(hover: none) and (pointer: coarse)").matches) return location.replace(url); // a phone needs the whole screen
+  if (matchMedia("(pointer: coarse)").matches) return location.replace(url); // a phone needs the whole screen, and some say they can hover
   const box = document.createElement("section"), frame = document.createElement("iframe");
   box.className = "player sandframe playing";
   frame.title = "FrippyKart";
